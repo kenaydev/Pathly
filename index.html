@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruta eficiente</title>
+<meta name="description" content="Ordena tus entregas por la ruta más rápida, con tráfico, obras y calles prohibidas.">
+<meta name="theme-color" content="#17324d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="map" aria-label="Mapa de la ruta"></main>
+<section id="panel">
+  <header>
+    <h1>Ruta eficiente</h1>
+    <button id="openSettings" class="quiet">Ajustes</button>
+  </header>
+  <p id="mode" class="mode"></p>
+
+  <form id="searchForm" class="search">
+    <label for="q" id="qLabel">Punto de salida</label>
+    <div class="row">
+      <input id="q" type="search" autocomplete="off" placeholder="Calle, número y ciudad" required>
+      <button class="primary">Buscar</button>
+    </div>
+  </form>
+  <ul id="results" class="results"></ul>
+  <div class="row tools">
+    <button id="locate">Salir de mi ubicación</button>
+    <button id="openPaste">Pegar lista</button>
+    <button id="block" aria-pressed="false">Marcar corte</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <div id="summary" hidden></div>
+  <ol id="stops"></ol>
+  <div id="empty" class="empty">Añade el punto de salida y después las entregas. También puedes tocar el mapa.</div>
+  <details id="issues" hidden><summary></summary><ul></ul></details>
+  <details id="zones" hidden><summary></summary><ul></ul></details>
+
+  <footer>
+    <button id="go" class="primary big" disabled>Calcular ruta</button>
+  </footer>
+</section>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Ajustes</h2>
+    <label>Vehículo
+      <select id="vehicle">
+        <option value="van">Furgoneta</option><option value="car">Coche</option><option value="motorcycle">Moto</option>
+        <option value="bicycle">Bicicleta</option><option value="truck">Camión</option>
+      </select></label>
+    <label>Al terminar
+      <select id="end"><option value="return">Volver a la base</option><option value="free">Acabar en la última entrega</option></select></label>
+    <label>Minutos por entrega <input id="service" type="number" min="0" max="120" inputmode="numeric"></label>
+    <label class="check"><input id="avoidWorks" type="checkbox"> Esquivar obras aunque se tarde algo más</label>
+    <label>Clave de TomTom <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+    <p class="hint">Activa el tráfico, las obras y los cortes en directo. Es gratuita en <a href="https://developer.tomtom.com" target="_blank" rel="noopener">developer.tomtom.com</a> y se guarda solo en este dispositivo.</p>
+    <div class="row end"><button id="clear" type="button" class="quiet">Vaciar ruta</button><button class="primary">Guardar</button></div>
+  </form>
+</dialog>
+<dialog id="paste">
+  <form method="dialog">
+    <h2>Pegar lista</h2>
+    <label for="list">Una dirección por línea, con la ciudad</label>
+    <textarea id="list" rows="9"></textarea>
+    <div class="row end"><button class="quiet" value="cancel">Cancelar</button><button class="primary" value="ok">Añadir entregas</button></div>
+  </form>
+</dialog>
+<script src="vendor/leaflet.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
